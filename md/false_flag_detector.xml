@@ -274,8 +274,7 @@
 
         <cue name="Register_Menu" instantiate="true" version="1">
           <conditions>
-            <event_cue_signalled cue="@md.Simple_Menu_API.Reloaded" />
-            <check_value value="@md.Options_Helper.Add_Dropdown.exists" />
+            <event_cue_signalled cue="md.Simple_Menu_API.Reloaded" />
           </conditions>
           <actions>
             <signal_cue_instantly cue="md.Simple_Menu_API.Register_Options_Menu"
