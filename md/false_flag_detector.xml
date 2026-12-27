@@ -34,6 +34,7 @@
           $sizeM = 1,
           $sizeL = 1,
           $sizeXL = 1,
+          $offFactions = table[],
           $trackerMode = 'off',
         ]" />
         <!-- 1.00 stored a checkbox -->
@@ -115,18 +116,6 @@
         <set_value name="$reappearAfter" exact="if @$cfg.$reappearMinutes gt 0 then $cfg.$reappearMinutes * 60s else 0s" />
         <set_value name="$autoReveal" exact="$identify and (@$cfg.$autoReveal == 1 or @$cfg.$autoReveal == true)" />
         <set_value name="$enemiesOnly" exact="$identify and (@$cfg.$enemiesOnly == 1 or @$cfg.$enemiesOnly == true)" />
-        <!-- a faction the options page has not shown yet has no value and counts as on -->
-        <set_value name="$offFactions" exact="[]" />
-        <get_factions_by_tag result="$factions" tag="tag.privateship" />
-        <do_for_each name="$faction" in="$factions">
-          <set_value name="$key" exact="'$faction_%s'.[$faction.id]" />
-          <do_if value="$cfg.{$key}? and $cfg.{$key} != 1">
-            <append_to_list name="$offFactions" exact="$faction" />
-          </do_if>
-        </do_for_each>
-        <remove_value name="$factions" />
-        <remove_value name="$faction" />
-        <remove_value name="$key" />
         <set_value name="$found" exact="[]" />
         <set_value name="$reveal" exact="[]" />
         <!-- ship -> table[$cover = flag at the last report, $lastSeen = last scan it was in view] -->
@@ -145,7 +134,7 @@
         <do_for_each name="$ship" in="md.$CoveredObjects">
           <do_if value="$ship.isoperational and $ship.isclass.ship and $ship.type != shiptype.lasertower and @$ship.coverowner and $ship.trueowner != faction.player and $ship.coverowner != $ship.trueowner and $ship.isinliveview and (not $enemiesOnly or $ship.trueowner.hasrelation.enemy.{faction.player})
             and @$cfg.{if $ship.isclass.ship_xl then '$sizeXL' else if $ship.isclass.ship_l then '$sizeL' else if $ship.isclass.ship_m then '$sizeM' else '$sizeS'} == 1
-            and (not $identify or not $offFactions.indexof.{$ship.trueowner})">
+            and (not $identify or not $cfg.$offFactions.{'$faction_%s'.[$ship.trueowner.id]}?)">
             <set_value name="$entry" exact="@$Reported.{$ship}" />
             <!-- A Shadow Tracker keeps the ship on the map, so it never reappears -->
             <do_if value="$entry == null or $entry.$cover != $ship.coverowner or ($reappearAfter gt 0s and player.age - $entry.$lastSeen ge $reappearAfter and not @player.entity.$shadowTracker.$installed.indexof.{$ship})">
@@ -213,7 +202,6 @@
         <remove_value name="$reveal" />
         <remove_value name="$autoReveal" />
         <remove_value name="$enemiesOnly" />
-        <remove_value name="$offFactions" />
         <remove_value name="$found" />
         <remove_value name="$maxPerScan" />
         <remove_value name="$reappearAfter" />
@@ -342,22 +330,27 @@
             <run_actions ref="md.Options_Helper.Add_Title_Row">
               <param name="title" value="if $hasIdentify then {1972092446, 90035} else {1972092446, 90036}" />
             </run_actions>
-            <!-- those of DLCs and other extensions too; Xenon and Kha'ak never fly under another flag -->
-            <get_factions_by_tag result="$factions" tag="tag.privateship" activeonly="true" />
-            <remove_from_list name="$factions" exact="faction.xenon" />
-            <remove_from_list name="$factions" exact="faction.khaak" />
-            <do_for_each name="$faction" in="$factions" counter="$i">
-              <do_if value="not $cfg.{'$faction_%s'.[$faction.id]}?">
-                <set_value name="$cfg.{'$faction_%s'.[$faction.id]}" exact="1" />
+            <!-- hidden: the game's own technical factions, such as Civilian, Criminal and Visitor -->
+            <set_value name="$factions" exact="[]" />
+            <set_value name="$shown" exact="table[]" />
+            <do_for_each name="$faction" in="lookup.faction.list">
+              <do_if value="$faction.knowntoplayer and $faction.isactive and not $faction.hastag.hidden and $faction != faction.player">
+                <append_to_list name="$factions" exact="$faction" />
+                <do_if value="not $cfg.$offFactions.{'$faction_%s'.[$faction.id]}?">
+                  <set_value name="$shown.{'$faction_%s'.[$faction.id]}" exact="1" />
+                </do_if>
               </do_if>
+            </do_for_each>
+            <sort_list list="$factions" sortbyvalue="loop.element.knownname" />
+            <do_for_each name="$faction" in="$factions" counter="$i">
               <run_actions ref="md.Options_Helper.Add_Checkbox">
                 <param name="id" value="'faction_%s'.[$faction.id]" />
                 <param name="col" value="if $i % 2 == 1 then 1 else 7" />
                 <param name="textColSpan" value="5" />
-                <param name="text" value="$faction.knownname" />
-                <param name="data" value="$cfg" />
+                <param name="text" value="{1972092446, 1011}.[$faction.icon, $faction.knownname]" />
+                <param name="data" value="$shown" />
                 <param name="active" value="$hasIdentify" />
-                <param name="handle" value="Handle_Checkbox_Changed" />
+                <param name="handle" value="Handle_Faction_Changed" />
               </run_actions>
             </do_for_each>
 
@@ -496,6 +489,26 @@
             <remove_value name="$resultTable" />
             <include_actions ref="ReadDebugChances" />
             <debug_text text="'FalseFlagDetector: Options: %s set to %s'.[event.param.$echo.$valueId, @event.param.$checked]" chance="$debugChance" />
+            <include_actions ref="ClearDebugChances" />
+          </actions>
+        </cue>
+
+        <!-- only the factions switched off are kept -->
+        <cue name="Handle_Faction_Changed" instantiate="true" version="1">
+          <conditions>
+            <event_cue_signalled />
+          </conditions>
+          <actions>
+            <set_value name="$off" exact="player.entity.$FalseFlagDetectorConfig.$offFactions" />
+            <set_value name="$key" exact="event.param.$echo.$valueId" />
+            <do_if value="event.param.$checked != true and event.param.$checked != 1">
+              <set_value name="$off.{$key}" exact="1" />
+            </do_if>
+            <do_elseif value="$off.{$key}?">
+              <remove_value name="$off.{$key}" />
+            </do_elseif>
+            <include_actions ref="ReadDebugChances" />
+            <debug_text text="'FalseFlagDetector: Options: %s set to %s, switched off: %s'.[$key, @event.param.$checked, $off.keys.list]" chance="$debugChance" />
             <include_actions ref="ClearDebugChances" />
           </actions>
         </cue>

@@ -71,7 +71,7 @@ An options page is available via the `Extension Options` menu:
 
 - **Only ships whose true owner is an enemy** - the whole detector then works on these ships only: ships of other true owners get no ticker message, no logbook entry, no reveal and no Shadow Tracker. The context menu line still shows for every disguised ship in view - off by default; works only once True Owner Identification is researched, greyed out before.
 - **S ships**, **M ships**, **L ships**, **XL ships** - ships of a size that is switched off are ignored in the same way - all on by default.
-- **True owners** - one checkbox per faction, those of DLCs and other extensions included: ships that really belong to a faction that is switched off are ignored in the same way - all on by default; works only once True Owner Identification is researched, greyed out before.
+- **True owners** - one checkbox per faction you know, those of DLCs and other extensions included: ships that really belong to a faction that is switched off are ignored in the same way - all on by default; works only once True Owner Identification is researched, greyed out before.
 - **Show a notification in the message ticker** - on by default.
 - **Write an entry to the logbook** - on by default.
 - **Scan interval** - how often the detector checks, from 3 to 60 seconds - 5 by default.
