@@ -90,6 +90,11 @@ An options page is available via the `Extension Options` menu:
 
 ## Changelog
 
+### [1.11] - Unreleased
+
+- **Fixed**
+  - Logbook stayed empty when a reported ship no longer existed
+
 ### [1.10] - 2026-10-17
 
 - **Added**

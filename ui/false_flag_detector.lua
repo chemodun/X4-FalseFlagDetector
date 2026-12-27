@@ -51,7 +51,9 @@ local function trackedShips()
   local shadowTracker = GetNPCBlackboard(playerId(), falseFlagDetector.shadowTrackerBlackboard)
   if type(shadowTracker) == "table" and type(shadowTracker.installed) == "table" then
     for _, ship in ipairs(shadowTracker.installed) do
-      tracked[tostring(ConvertIDTo64Bit(ship))] = true
+      if IsValidComponent(ship) then
+        tracked[tostring(ConvertIDTo64Bit(ship))] = true
+      end
     end
   end
   return tracked
@@ -70,7 +72,8 @@ function GetLogbook(...)
   for _, entry in ipairs(entries) do
     if entry.interaction == "showonmap" and entry.title == title and entry.time < cutoff then
       tracked = tracked or trackedShips()
-      if not tracked[tostring(ConvertIDTo64Bit(entry.interactioncomponent))] then
+      -- ConvertIDTo64Bit returns no value at all for a ship that is gone
+      if not IsValidComponent(entry.interactioncomponent) or not tracked[tostring(ConvertIDTo64Bit(entry.interactioncomponent))] then
         entry.interaction = nil
         hidden = hidden + 1
       end
