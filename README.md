@@ -93,7 +93,7 @@ An options page is available via the `Extension Options` menu:
 
 ## Changelog
 
-### [1.11] - Unreleased
+### [1.20] - 2026-12-??
 
 - **Added**
   - Options to limit the detector by ship size and by the true owner's faction (factions need True Owner Identification)
