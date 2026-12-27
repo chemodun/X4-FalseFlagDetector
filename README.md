@@ -5,8 +5,9 @@ Pirates and smugglers often fly under someone else's flag: a Scale Plate trader 
 ## Features
 
 - **False Flag Detection** research: any ship flying under a false flag that one of your ships, stations or satellites can see is reported, with its name, ID, sector and the flag it shows.
-- **True Owner Identification** research: a more expensive follow-up; every report also names the true owner of the ship, and two more options become available: limit the whole detector to ships whose true owner is your enemy, and reveal the true flag of every detected ship.
+- **True Owner Identification** research: a more expensive follow-up; every report also names the true owner of the ship, and more options become available: limit the whole detector to ships whose true owner is your enemy or belongs to the factions you choose, and reveal the true flag of every detected ship.
 - **Context menu**: right-click a detected ship to see a **False flag** line; with True Owner Identification researched, the true owner is shown beside it in its faction colour. Hover over it for the full report.
+- **Ship sizes**: choose which of S, M, L and XL ships are reported.
 - **Notifications**: a warning in the ticker and an entry in the logbook's Alerts, each can be switched off. For 10 minutes after the report the logbook entry shows the ship on the map; a ship carrying a Shadow Tracker keeps that button.
 - **Shadow Tracker**: with [Shadow Tracker](https://steamcommunity.com/sharedfiles/filedetails/?id=3676424693) installed, a Shadow Tracker device is attached to every detected ship, or only to enemy or revealed enemy ships, while you have free devices in your inventory.
 
@@ -69,6 +70,8 @@ An options page is available via the `Extension Options` menu:
 ![Options](docs/images/options.png)
 
 - **Only ships whose true owner is an enemy** - the whole detector then works on these ships only: ships of other true owners get no ticker message, no logbook entry, no reveal and no Shadow Tracker. The context menu line still shows for every disguised ship in view - off by default; works only once True Owner Identification is researched, greyed out before.
+- **S ships**, **M ships**, **L ships**, **XL ships** - ships of a size that is switched off are ignored in the same way - all on by default.
+- **True owners** - one checkbox per faction, those of DLCs and other extensions included: ships that really belong to a faction that is switched off are ignored in the same way - all on by default; works only once True Owner Identification is researched, greyed out before.
 - **Show a notification in the message ticker** - on by default.
 - **Write an entry to the logbook** - on by default.
 - **Scan interval** - how often the detector checks, from 3 to 60 seconds - 5 by default.
@@ -92,6 +95,8 @@ An options page is available via the `Extension Options` menu:
 
 ### [1.11] - Unreleased
 
+- **Added**
+  - Options to limit the detector by ship size and by the true owner's faction (factions need True Owner Identification)
 - **Fixed**
   - Logbook stayed empty when a reported ship no longer existed
 

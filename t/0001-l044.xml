@@ -26,6 +26,12 @@
 
       <!-- Section: Target Limitation (90030) -->
       <t id="90030">Target Limitation</t>
+      <t id="90031">S ships</t>
+      <t id="90032">M ships</t>
+      <t id="90033">L ships</t>
+      <t id="90034">XL ships</t>
+      <t id="90035">Target Limitation: true owners</t>
+      <t id="90036">Target Limitation: true owners \(needs the True Owner Identification research\)</t>
 
       <!-- Section: Detection (90000) -->
       <t id="90000">Detection</t>
