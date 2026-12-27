@@ -77,7 +77,7 @@ An options page is available via the `Extension Options` menu:
 - **Scan interval** - how often the detector checks, from 3 to 60 seconds - 5 by default.
 - **Ships reported per scan** - at most this many new ships are reported by one scan; the others wait for the next scans, so a sensor network that suddenly sees many disguised ships does not flood the logbook. 0 reports all of them at once - 3 by default.
 - **Report again after being out of view for** - a ship that comes back into view under the same false flag after at least this many minutes out of view is reported again, from 0 to 120 minutes; 0 never reports it again - 0 by default.
-- **Reveal the true flag of every detected ship** - strips the false flag of every reported ship, as a police scan does, so it shows its true owner and the local forces can respond - off by default; works only once True Owner Identification is researched, greyed out before.
+- **Reveal the true flag of every detected ship** - strips the false flag of every reported ship, as a police scan does, so it shows its true owner and the local forces can respond. The game also exposes its commander and the escorts that share the false flag, whatever size is switched off - off by default; works only once True Owner Identification is researched, greyed out before.
 - **Attach a Shadow Tracker to** - No ship, Every detected ship, Enemy ships only, or Revealed enemy ships only (with the reveal option on) - No ship by default; the two enemy choices need the True Owner Identification research. Available only with Shadow Tracker 8.00.04 or newer, which lets other extensions request tracking.
 - **Debug Level** - None, Debug or Trace; writes detailed lines to the game log.
 
@@ -99,6 +99,7 @@ An options page is available via the `Extension Options` menu:
   - Options to limit the detector by ship size and by the true owner's faction (factions need True Owner Identification)
 - **Fixed**
   - Logbook stayed empty when a reported ship no longer existed
+  - Ship that never left view was reported again when the scan interval reached the time set for a repeated report
 
 ### [1.10] - 2026-10-17
 

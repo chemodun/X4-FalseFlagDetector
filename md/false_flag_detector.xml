@@ -122,6 +122,9 @@
         <do_if value="typeof $Reported != datatype.table">
           <set_value name="$Reported" exact="table[]" />
         </do_if>
+        <do_if value="not $LastScan?">
+          <set_value name="$LastScan" exact="player.age" />
+        </do_if>
 
         <do_for_each name="$ship" in="$Reported.keys.list">
           <do_if value="not $ship.isoperational or not @$ship.coverowner">
@@ -132,18 +135,25 @@
 
         <!-- Vanilla swaps one cover for another in the same moment, so a changed flag is compared, not only a dropped one -->
         <do_for_each name="$ship" in="md.$CoveredObjects">
-          <do_if value="$ship.isoperational and $ship.isclass.ship and $ship.type != shiptype.lasertower and @$ship.coverowner and $ship.trueowner != faction.player and $ship.coverowner != $ship.trueowner and $ship.isinliveview and (not $enemiesOnly or $ship.trueowner.hasrelation.enemy.{faction.player})
-            and @$cfg.{if $ship.isclass.ship_xl then '$sizeXL' else if $ship.isclass.ship_l then '$sizeL' else if $ship.isclass.ship_m then '$sizeM' else '$sizeS'} == 1
-            and (not $identify or not $cfg.$offFactions.{'$faction_%s'.[$ship.trueowner.id]}?)">
+          <do_if value="$ship.isoperational and $ship.isclass.ship and $ship.type != shiptype.lasertower and @$ship.coverowner and $ship.trueowner != faction.player and $ship.coverowner != $ship.trueowner and $ship.isinliveview">
+            <set_value name="$wanted" exact="(not $enemiesOnly or $ship.trueowner.hasrelation.enemy.{faction.player})
+              and @$cfg.{if $ship.isclass.ship_xl then '$sizeXL' else if $ship.isclass.ship_l then '$sizeL' else if $ship.isclass.ship_m then '$sizeM' else '$sizeS'} == 1
+              and (not $identify or not $cfg.$offFactions.{'$faction_%s'.[$ship.trueowner.id]}?)" />
             <set_value name="$entry" exact="@$Reported.{$ship}" />
+            <do_if value="not $wanted">
+              <!-- Still in view, so switching the filter on again does not count as a reappearance -->
+              <do_if value="$entry != null and $entry.$cover == $ship.coverowner">
+                <set_value name="$entry.$lastSeen" exact="player.age" />
+              </do_if>
+            </do_if>
             <!-- A Shadow Tracker keeps the ship on the map, so it never reappears -->
-            <do_if value="$entry == null or $entry.$cover != $ship.coverowner or ($reappearAfter gt 0s and player.age - $entry.$lastSeen ge $reappearAfter and not @player.entity.$shadowTracker.$installed.indexof.{$ship})">
+            <do_elseif value="$entry == null or $entry.$cover != $ship.coverowner or ($reappearAfter gt 0s and player.age - $entry.$lastSeen ge $reappearAfter and $entry.$lastSeen lt $LastScan and not @player.entity.$shadowTracker.$installed.indexof.{$ship})">
               <!-- Over the per-scan limit the entry stays untouched, so a later scan reports it -->
               <do_if value="$maxPerScan == 0 or $found.count lt $maxPerScan">
                 <set_value name="$Reported.{$ship}" exact="table[$cover = $ship.coverowner, $lastSeen = player.age]" />
                 <append_to_list name="$found" exact="$ship" />
               </do_if>
-            </do_if>
+            </do_elseif>
             <do_else>
               <set_value name="$entry.$lastSeen" exact="player.age" />
               <!-- Reported before the option was on -->
@@ -153,7 +163,9 @@
             </do_else>
           </do_if>
         </do_for_each>
+        <set_value name="$LastScan" exact="player.age" />
         <remove_value name="$entry" />
+        <remove_value name="$wanted" />
         <debug_text text="'FalseFlagDetector: scan, %s covered, %s reported, %s new'.[md.$CoveredObjects.count, $Reported.keys.count, $found.count]" chance="$traceChance" />
 
         <do_for_each name="$ship" in="$found">
