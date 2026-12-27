@@ -23,9 +23,17 @@
       <t id="1021">\033R检测到伪旗\033X</t>
       <!-- Colour wrapper: AARRGGBB, text -->
       <t id="1010">\033#%s#%s\033X</t>
+      <!-- Icon, faction name -->
+      <t id="1011">\033[%s] %s</t>
 
       <!-- Section: Target Limitation (90030) -->
       <t id="90030">目标限制</t>
+      <t id="90031">S级飞船</t>
+      <t id="90032">M级飞船</t>
+      <t id="90033">L级飞船</t>
+      <t id="90034">XL级飞船</t>
+      <t id="90035">目标限制：真实所有者</t>
+      <t id="90036">目标限制：真实所有者 \(需要研究“真实所有者识别”\)</t>
 
       <!-- Section: Detection (90000) -->
       <t id="90000">检测</t>

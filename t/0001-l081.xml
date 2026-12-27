@@ -23,9 +23,17 @@
       <t id="1021">\033R偽旗を検出\033X</t>
       <!-- Colour wrapper: AARRGGBB, text -->
       <t id="1010">\033#%s#%s\033X</t>
+      <!-- Icon, faction name -->
+      <t id="1011">\033[%s] %s</t>
 
       <!-- Section: Target Limitation (90030) -->
       <t id="90030">対象の制限</t>
+      <t id="90031">S級艦船</t>
+      <t id="90032">M級艦船</t>
+      <t id="90033">L級艦船</t>
+      <t id="90034">XL級艦船</t>
+      <t id="90035">対象の制限：真の所有者</t>
+      <t id="90036">対象の制限：真の所有者 \(研究「真の所有者の特定」が必要\)</t>
 
       <!-- Section: Detection (90000) -->
       <t id="90000">検出</t>

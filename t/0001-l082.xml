@@ -23,9 +23,17 @@
       <t id="1021">\033R위장 깃발 탐지\033X</t>
       <!-- Colour wrapper: AARRGGBB, text -->
       <t id="1010">\033#%s#%s\033X</t>
+      <!-- Icon, faction name -->
+      <t id="1011">\033[%s] %s</t>
 
       <!-- Section: Target Limitation (90030) -->
       <t id="90030">대상 제한</t>
+      <t id="90031">S급 함선</t>
+      <t id="90032">M급 함선</t>
+      <t id="90033">L급 함선</t>
+      <t id="90034">XL급 함선</t>
+      <t id="90035">대상 제한: 실제 소유자</t>
+      <t id="90036">대상 제한: 실제 소유자 \(실제 소유자 식별 연구 필요\)</t>
 
       <!-- Section: Detection (90000) -->
       <t id="90000">탐지</t>

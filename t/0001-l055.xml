@@ -23,9 +23,17 @@
       <t id="1021">\033RBandeira falsa detectada\033X</t>
       <!-- Colour wrapper: AARRGGBB, text -->
       <t id="1010">\033#%s#%s\033X</t>
+      <!-- Icon, faction name -->
+      <t id="1011">\033[%s] %s</t>
 
       <!-- Section: Target Limitation (90030) -->
       <t id="90030">Limitação de alvos</t>
+      <t id="90031">Naves S</t>
+      <t id="90032">Naves M</t>
+      <t id="90033">Naves L</t>
+      <t id="90034">Naves XL</t>
+      <t id="90035">Limitação de alvos: verdadeiros proprietários</t>
+      <t id="90036">Limitação de alvos: verdadeiros proprietários \(requer a pesquisa Identificação do Verdadeiro Proprietário\)</t>
 
       <!-- Section: Detection (90000) -->
       <t id="90000">Detecção</t>

@@ -23,9 +23,17 @@
       <t id="1021">\033RFaux pavillon détecté\033X</t>
       <!-- Colour wrapper: AARRGGBB, text -->
       <t id="1010">\033#%s#%s\033X</t>
+      <!-- Icon, faction name -->
+      <t id="1011">\033[%s] %s</t>
 
       <!-- Section: Target Limitation (90030) -->
       <t id="90030">Limitation des cibles</t>
+      <t id="90031">Vaisseaux S</t>
+      <t id="90032">Vaisseaux M</t>
+      <t id="90033">Vaisseaux L</t>
+      <t id="90034">Vaisseaux XL</t>
+      <t id="90035">Limitation des cibles : véritables propriétaires</t>
+      <t id="90036">Limitation des cibles : véritables propriétaires \(nécessite la recherche Identification du véritable propriétaire\)</t>
 
       <!-- Section: Detection (90000) -->
       <t id="90000">Détection</t>

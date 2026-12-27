@@ -23,9 +23,17 @@
       <t id="1021">\033RFalsa bandiera rilevata\033X</t>
       <!-- Colour wrapper: AARRGGBB, text -->
       <t id="1010">\033#%s#%s\033X</t>
+      <!-- Icon, faction name -->
+      <t id="1011">\033[%s] %s</t>
 
       <!-- Section: Target Limitation (90030) -->
       <t id="90030">Limitazione dei bersagli</t>
+      <t id="90031">Navi S</t>
+      <t id="90032">Navi M</t>
+      <t id="90033">Navi L</t>
+      <t id="90034">Navi XL</t>
+      <t id="90035">Limitazione dei bersagli: veri proprietari</t>
+      <t id="90036">Limitazione dei bersagli: veri proprietari \(richiede la ricerca Identificazione del Vero Proprietario\)</t>
 
       <!-- Section: Detection (90000) -->
       <t id="90000">Rilevamento</t>

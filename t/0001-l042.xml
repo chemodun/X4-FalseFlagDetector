@@ -23,9 +23,17 @@
       <t id="1021">\033RDetekována falešná vlajka\033X</t>
       <!-- Colour wrapper: AARRGGBB, text -->
       <t id="1010">\033#%s#%s\033X</t>
+      <!-- Icon, faction name -->
+      <t id="1011">\033[%s] %s</t>
 
       <!-- Section: Target Limitation (90030) -->
       <t id="90030">Omezení cílů</t>
+      <t id="90031">Lodě S</t>
+      <t id="90032">Lodě M</t>
+      <t id="90033">Lodě L</t>
+      <t id="90034">Lodě XL</t>
+      <t id="90035">Omezení cílů: skuteční majitelé</t>
+      <t id="90036">Omezení cílů: skuteční majitelé \(vyžaduje výzkum Identifikace skutečného majitele\)</t>
 
       <!-- Section: Detection (90000) -->
       <t id="90000">Detekce</t>

@@ -347,7 +347,7 @@
                 <param name="id" value="'faction_%s'.[$faction.id]" />
                 <param name="col" value="if $i % 2 == 1 then 1 else 7" />
                 <param name="textColSpan" value="5" />
-                <param name="text" value="{1972092446, 1011}.[$faction.icon, $faction.knownname]" />
+                <param name="text" value="if $faction.icon and $faction.icon != '' then {1972092446, 1011}.[$faction.icon, $faction.knownname] else $faction.knownname" />
                 <param name="data" value="$shown" />
                 <param name="active" value="$hasIdentify" />
                 <param name="handle" value="Handle_Faction_Changed" />

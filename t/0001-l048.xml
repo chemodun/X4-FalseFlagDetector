@@ -23,9 +23,17 @@
       <t id="1021">\033RWykryto fałszywą banderę\033X</t>
       <!-- Colour wrapper: AARRGGBB, text -->
       <t id="1010">\033#%s#%s\033X</t>
+      <!-- Icon, faction name -->
+      <t id="1011">\033[%s] %s</t>
 
       <!-- Section: Target Limitation (90030) -->
       <t id="90030">Ograniczenie celów</t>
+      <t id="90031">Statki S</t>
+      <t id="90032">Statki M</t>
+      <t id="90033">Statki L</t>
+      <t id="90034">Statki XL</t>
+      <t id="90035">Ograniczenie celów: prawdziwi właściciele</t>
+      <t id="90036">Ograniczenie celów: prawdziwi właściciele \(wymaga badania Identyfikacja prawdziwego właściciela\)</t>
 
       <!-- Section: Detection (90000) -->
       <t id="90000">Wykrywanie</t>
