@@ -122,9 +122,6 @@
         <do_if value="typeof $Reported != datatype.table">
           <set_value name="$Reported" exact="table[]" />
         </do_if>
-        <do_if value="not $LastScan?">
-          <set_value name="$LastScan" exact="player.age" />
-        </do_if>
 
         <do_for_each name="$ship" in="$Reported.keys.list">
           <do_if value="not $ship.isoperational or not @$ship.coverowner">
@@ -142,12 +139,17 @@
             <set_value name="$entry" exact="@$Reported.{$ship}" />
             <do_if value="not $wanted">
               <!-- Still in view, so switching the filter on again does not count as a reappearance -->
-              <do_if value="$entry != null and $entry.$cover == $ship.coverowner">
-                <set_value name="$entry.$lastSeen" exact="player.age" />
+              <do_if value="$entry != null">
+                <do_if value="$entry.$cover == $ship.coverowner">
+                  <set_value name="$entry.$lastSeen" exact="player.age" />
+                </do_if>
+                <do_else>
+                  <remove_value name="$Reported.{$ship}" />
+                </do_else>
               </do_if>
             </do_if>
             <!-- A Shadow Tracker keeps the ship on the map, so it never reappears -->
-            <do_elseif value="$entry == null or $entry.$cover != $ship.coverowner or ($reappearAfter gt 0s and player.age - $entry.$lastSeen ge $reappearAfter and $entry.$lastSeen lt $LastScan and not @player.entity.$shadowTracker.$installed.indexof.{$ship})">
+            <do_elseif value="$entry == null or $entry.$cover != $ship.coverowner or ($reappearAfter gt 0s and player.age - $entry.$lastSeen ge $reappearAfter and $LastScan? and $entry.$lastSeen lt $LastScan and not @player.entity.$shadowTracker.$installed.indexof.{$ship})">
               <!-- Over the per-scan limit the entry stays untouched, so a later scan reports it -->
               <do_if value="$maxPerScan == 0 or $found.count lt $maxPerScan">
                 <set_value name="$Reported.{$ship}" exact="table[$cover = $ship.coverowner, $lastSeen = player.age]" />
