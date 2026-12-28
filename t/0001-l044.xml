@@ -52,7 +52,7 @@
       <!-- Section: Shadow Tracker (90010) -->
       <t id="90010">Shadow Tracker</t>
       <t id="90011">Attach a Shadow Tracker to</t>
-      <t id="90012">Attach a Shadow Tracker to \(needs Shadow Tracker 8.00.04 or newer\)</t>
+      <t id="90012">Attach a Shadow Tracker to \(needs 8.00.04+\)</t>
       <t id="90013">No ship</t>
       <t id="90014">Every detected ship</t>
       <t id="90015">Enemy ships only</t>

@@ -52,7 +52,7 @@
       <!-- Section: Shadow Tracker (90010) -->
       <t id="90010">Shadow Tracker</t>
       <t id="90011">Připojit Shadow Tracker k</t>
-      <t id="90012">Připojit Shadow Tracker k \(vyžaduje Shadow Tracker 8.00.04 nebo novější\)</t>
+      <t id="90012">Připojit Shadow Tracker k \(vyžaduje 8.00.04+\)</t>
       <t id="90013">Žádné lodi</t>
       <t id="90014">Každé detekované lodi</t>
       <t id="90015">Pouze nepřátelským lodím</t>

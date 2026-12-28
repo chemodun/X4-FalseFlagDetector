@@ -52,7 +52,7 @@
       <!-- Section: Shadow Tracker (90010) -->
       <t id="90010">Shadow Tracker</t>
       <t id="90011">Fixer un Shadow Tracker sur</t>
-      <t id="90012">Fixer un Shadow Tracker sur \(nécessite Shadow Tracker 8.00.04 ou plus récent\)</t>
+      <t id="90012">Fixer un Shadow Tracker sur \(nécessite 8.00.04+\)</t>
       <t id="90013">Aucun vaisseau</t>
       <t id="90014">Chaque vaisseau détecté</t>
       <t id="90015">Vaisseaux ennemis uniquement</t>

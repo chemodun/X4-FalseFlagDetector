@@ -52,7 +52,7 @@
       <!-- Section: Shadow Tracker (90010) -->
       <t id="90010">Shadow Tracker</t>
       <t id="90011">Shadow Tracker anbringen an</t>
-      <t id="90012">Shadow Tracker anbringen an \(erfordert Shadow Tracker 8.00.04 oder neuer\)</t>
+      <t id="90012">Shadow Tracker anbringen an \(ab 8.00.04\)</t>
       <t id="90013">Keinem Schiff</t>
       <t id="90014">Jedem entdeckten Schiff</t>
       <t id="90015">Nur feindlichen Schiffen</t>

@@ -52,7 +52,7 @@
       <!-- Section: Shadow Tracker (90010) -->
       <t id="90010">Shadow Tracker</t>
       <t id="90011">Przyczepiaj Shadow Tracker do</t>
-      <t id="90012">Przyczepiaj Shadow Tracker do \(wymaga Shadow Tracker w wersji 8.00.04 lub nowszej\)</t>
+      <t id="90012">Przyczepiaj Shadow Tracker do \(wymaga 8.00.04+\)</t>
       <t id="90013">Żadnego statku</t>
       <t id="90014">Każdego wykrytego statku</t>
       <t id="90015">Tylko wrogich statków</t>
