@@ -70,14 +70,14 @@ An options page is available via the `Extension Options` menu:
 ![Options](docs/images/options.png)
 
 - **Only ships whose true owner is an enemy** - the whole detector then works on these ships only: ships of other true owners get no ticker message, no logbook entry, no reveal and no Shadow Tracker. The context menu line still shows for every disguised ship in view - off by default; works only once True Owner Identification is researched, greyed out before.
-- **S ships**, **M ships**, **L ships**, **XL ships** - ships of a size that is switched off are ignored in the same way - all on by default.
-- **True owners** - one checkbox per faction you know, those of DLCs and other extensions included: ships that really belong to a faction that is switched off are ignored in the same way - all on by default; works only once True Owner Identification is researched, greyed out before.
+- **S ships**, **M ships**, **L ships**, **XL ships** - ships of a size that is switched off are ignored in the same way; the few XS ships count as S - all on by default.
+- **True owners** - one checkbox per faction you know, those of DLCs and other extensions included, but not the ones the game itself keeps hidden, such as civilians or smugglers: ships that really belong to a faction that is switched off are ignored in the same way - all on by default; works only once True Owner Identification is researched, greyed out before.
 - **Show a notification in the message ticker** - on by default.
 - **Write an entry to the logbook** - on by default.
 - **Scan interval** - how often the detector checks, from 3 to 60 seconds - 5 by default.
 - **Ships reported per scan** - at most this many new ships are reported by one scan; the others wait for the next scans, so a sensor network that suddenly sees many disguised ships does not flood the logbook. 0 reports all of them at once - 3 by default.
 - **Report again after being out of view for** - a ship that comes back into view under the same false flag after at least this many minutes out of view is reported again, from 0 to 120 minutes; 0 never reports it again - 0 by default.
-- **Reveal the true flag of every detected ship** - strips the false flag of every reported ship, as a police scan does, so it shows its true owner and the local forces can respond. The game also exposes its commander and the escorts that share the false flag, whatever size is switched off - off by default; works only once True Owner Identification is researched, greyed out before.
+- **Reveal the true flag of every detected ship** - strips the false flag of every reported ship, as a police scan does, so it shows its true owner and the local forces can respond. The game also exposes its commander, and with pirate groups the escorts as well, whatever size is switched off. Story ships that the game protects from police scans keep their flag - off by default; works only once True Owner Identification is researched, greyed out before.
 - **Attach a Shadow Tracker to** - No ship, Every detected ship, Enemy ships only, or Revealed enemy ships only (with the reveal option on) - No ship by default; the two enemy choices need the True Owner Identification research. Available only with Shadow Tracker 8.00.04 or newer, which lets other extensions request tracking.
 - **Debug Level** - None, Debug or Trace; writes detailed lines to the game log.
 
@@ -100,6 +100,7 @@ An options page is available via the `Extension Options` menu:
 - **Fixed**
   - Logbook stayed empty when a reported ship no longer existed
   - Ship that never left view was reported again when the scan interval reached the time set for a repeated report
+  - Automatic reveal no longer exposes story ships that the game protects from police scans
 
 ### [1.10] - 2026-10-17
 

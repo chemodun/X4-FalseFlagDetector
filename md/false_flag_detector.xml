@@ -159,7 +159,7 @@
             <do_else>
               <set_value name="$entry.$lastSeen" exact="player.age" />
               <!-- Reported before the option was on -->
-              <do_if value="$autoReveal">
+              <do_if value="$autoReveal and not @$ship.pilot.$donotscan">
                 <append_to_list name="$reveal" exact="$ship" />
               </do_if>
             </do_else>
@@ -172,7 +172,9 @@
 
         <do_for_each name="$ship" in="$found">
           <set_value name="$trackerAttached" exact="false" />
-          <set_value name="$trackThis" exact="$trackerMode == 'any' or ($identify and $ship.trueowner.hasrelation.enemy.{faction.player} and ($trackerMode == 'enemy' or ($trackerMode == 'revealedEnemy' and $autoReveal)))" />
+          <!-- $donotscan: stories mark ships whose cover no police scan may drop -->
+          <set_value name="$revealThis" exact="$autoReveal and not @$ship.pilot.$donotscan" />
+          <set_value name="$trackThis" exact="$trackerMode == 'any' or ($identify and $ship.trueowner.hasrelation.enemy.{faction.player} and ($trackerMode == 'enemy' or ($trackerMode == 'revealedEnemy' and $revealThis)))" />
           <do_if value="$trackThis and not @player.entity.$shadowTracker.$installed.indexof.{$ship}">
             <signal_cue_instantly cue="md.Shadow_Tracker_Interface.Track_Object" param="table[$object = $ship]" />
             <set_value name="$trackerAttached" exact="@player.entity.$shadowTracker.$installed.indexof.{$ship} gt 0" />
@@ -184,11 +186,11 @@
           <do_if value="$trackerAttached">
             <set_value name="$text" exact="$text + ' ' + {1972092446, 1005}" />
           </do_if>
-          <do_if value="$autoReveal">
+          <do_if value="$revealThis">
             <set_value name="$text" exact="$text + ' ' + {1972092446, 1006}" />
             <append_to_list name="$reveal" exact="$ship" />
           </do_if>
-          <debug_text text="'FalseFlagDetector: %s covered as %s, true owner %s, tracker attached %s, reveal %s'.[$ship.debugname, $ship.coverowner, $ship.trueowner, $trackerAttached, $autoReveal]" chance="$debugChance" />
+          <debug_text text="'FalseFlagDetector: %s covered as %s, true owner %s, tracker attached %s, reveal %s'.[$ship.debugname, $ship.coverowner, $ship.trueowner, $trackerAttached, $revealThis]" chance="$debugChance" />
           <do_if value="@$cfg.$notifyLogbook == 1 or @$cfg.$notifyLogbook == true">
             <write_to_logbook category="alerts" title="{1972092446, 1021}" text="$text" interaction="showonmap" object="$ship" />
           </do_if>
@@ -213,6 +215,7 @@
         <remove_value name="$text" />
         <remove_value name="$trackerAttached" />
         <remove_value name="$trackThis" />
+        <remove_value name="$revealThis" />
         <remove_value name="$reveal" />
         <remove_value name="$autoReveal" />
         <remove_value name="$enemiesOnly" />
